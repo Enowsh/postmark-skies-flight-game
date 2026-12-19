@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postmark Skies — a mail-plane flight game</title>
+<link rel="stylesheet" href="./styles/cockpit.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Postmark Skies 3D view: chase camera behind a red mail plane over a golden archipelago"></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+
+<div id="title-card" class="panel">
+  <div class="stamp">AIR MAIL · EST. GOLDEN HOUR</div>
+  <h1>Postmark<br>Skies</h1>
+  <p class="tagline">Fly the evening post across the Gilded Archipelago.<br>
+  Thread the delivery rings, drop the parcel, buzz the lighthouse,<br>
+  and bring her home to the runway before the fuel runs dry.</p>
+  <div class="controls-grid">
+    <div><b>Mouse</b><span>steer pitch &amp; roll</span></div>
+    <div><b>W / S</b><span>throttle up / down</span></div>
+    <div><b>↑ ↓ ← →</b><span>pitch &amp; bank</span></div>
+    <div><b>Space</b><span>boost (burns fuel)</span></div>
+    <div><b>X</b><span>drop the parcel</span></div>
+    <div><b>C</b><span>cockpit / chase camera</span></div>
+    <div><b>R</b><span>back to the sky</span></div>
+    <div><b>M · P</b><span>mute · pause</span></div>
+  </div>
+  <button id="start-btn" type="button">✈ &nbsp;Take off into the golden hour</button>
+  <p class="fineprint">Enter also starts · gentle landings refuel &amp; repair · hard ones bend the airframe</p>
+</div>
+
+<div id="banner" class="hidden" role="status"></div>
+<div id="toast" class="hidden"></div>
+<p id="status" role="status" aria-live="polite"></p>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

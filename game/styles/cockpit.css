@@ -1,0 +1,170 @@
+/* cockpit.css — Postmark Skies page chrome: title card, banner, toast.
+   The flying instruments themselves are drawn on the #hud canvas so they
+   bank, glow and tick like real gauges; this sheet only dresses the page. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #1b2a4a;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #fdf3dd;
+}
+
+#gl, #hud {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#hud { pointer-events: none; }
+
+/* ---- title card: a stamped air-mail envelope corner ---- */
+.panel {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 92vw);
+  padding: 30px 38px 24px;
+  text-align: center;
+  background:
+    repeating-linear-gradient(45deg, #b3402e 0 14px, #fdf3dd 14px 28px, #2e5f8a 28px 42px, #fdf3dd 42px 56px) top / 100% 10px no-repeat,
+    repeating-linear-gradient(45deg, #b3402e 0 14px, #fdf3dd 14px 28px, #2e5f8a 28px 42px, #fdf3dd 42px 56px) bottom / 100% 10px no-repeat,
+    linear-gradient(165deg, rgba(24, 34, 58, 0.92), rgba(46, 32, 44, 0.92));
+  border: 1px solid rgba(253, 214, 141, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(255, 170, 80, 0.08);
+  backdrop-filter: blur(3px);
+  z-index: 5;
+}
+
+.panel.hidden, .hidden { display: none !important; }
+
+.stamp {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2px dashed rgba(253, 214, 141, 0.8);
+  border-radius: 6px;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #fdd68d;
+  transform: rotate(-2deg);
+}
+
+.panel h1 {
+  margin: 12px 0 6px;
+  font-size: 64px;
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff6e0;
+  text-shadow: 0 3px 0 #b3402e, 0 8px 28px rgba(255, 140, 60, 0.45);
+}
+
+.tagline {
+  margin: 8px 0 18px;
+  font-size: 16.5px;
+  line-height: 1.45;
+  color: #f3e2bd;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 22px;
+  margin: 0 auto 20px;
+  max-width: 460px;
+  text-align: left;
+  font-size: 14.5px;
+}
+
+.controls-grid b {
+  display: inline-block;
+  min-width: 74px;
+  padding: 2px 7px;
+  margin-right: 8px;
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  color: #1b2a4a;
+  background: linear-gradient(#ffe9b8, #f2c877);
+  border-radius: 5px;
+  box-shadow: 0 2px 0 #9a6b2f;
+}
+
+.controls-grid span { color: #e8d5ae; }
+
+#start-btn {
+  padding: 14px 30px;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #fff8e8;
+  background: linear-gradient(180deg, #d95b3f, #b3402e);
+  border: 1px solid #ffb37a;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(217, 91, 63, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+#start-btn:hover { transform: translateY(-2px) scale(1.02); }
+#start-btn:active { transform: translateY(1px); }
+
+.fineprint {
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: #cdbb92;
+}
+
+/* ---- mission banner + score toast ---- */
+#banner {
+  position: fixed;
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%);
+  padding: 12px 30px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff6e0;
+  background: linear-gradient(90deg, transparent, rgba(24, 34, 58, 0.78) 18%, rgba(24, 34, 58, 0.78) 82%, transparent);
+  border-top: 1px solid rgba(253, 214, 141, 0.7);
+  border-bottom: 1px solid rgba(253, 214, 141, 0.7);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  z-index: 4;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  top: 34%;
+  transform: translateX(-50%);
+  font-family: "Courier New", monospace;
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffe9a8;
+  text-shadow: 0 2px 0 #7a4a12, 0 6px 22px rgba(0, 0, 0, 0.65);
+  z-index: 4;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
